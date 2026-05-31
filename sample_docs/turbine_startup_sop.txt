@@ -1,0 +1,35 @@
+BHEL — STANDARD OPERATING PROCEDURE
+Document: Turbine Auxiliary Startup SOP
+Department: Turbine Shop
+Revision: 3.2
+
+1. PRE-START CHECKS
+   - Verify lube oil tank level is between 60% and 85% of gauge range.
+   - Confirm bearing temperature sensors read below 40°C ambient.
+   - Ensure main steam isolation valves are CLOSED and tagged.
+   - Check emergency stop circuit continuity using test lamp B-14.
+
+2. AUXILIARY PUMP SEQUENCE
+   a) Start AC lube oil pump P-101; maintain discharge pressure 2.0–2.4 bar.
+   b) After 120 seconds, start DC emergency lube oil pump test cycle (30 s) if configured.
+   c) Enable gland sealing steam at 0.3 bar when shaft speed is zero.
+
+3. TURNING GEAR
+   - Engage turning gear when rotor temperature difference exceeds 50°C across casing.
+   - Maximum turning gear duration before startup attempt: 4 hours continuous.
+
+4. START PERMISSION
+   Startup is permitted only when:
+   - Vibration at bearing 1 and 2 is below 25 µm peak-to-peak.
+   - Control oil pressure exceeds 120 bar.
+   - DCS permissive STARTUP_OK is TRUE.
+
+5. SAFETY
+   - Personnel shall not stand within the turbine hall exclusion zone (marked yellow) during roll.
+   - Hearing protection mandatory above 85 dB zones per plant policy HSE-044.
+
+6. ABNORMAL CONDITIONS
+   - High vibration (>50 µm): abort start, return to turning gear, notify shift manager.
+   - Lube oil pressure below 1.5 bar: trip auxiliary pumps, investigate filter DP.
+
+For quality inspection criteria during assembly, refer to QC Manual Section 8.4 (bearing clearance and bluing checks).

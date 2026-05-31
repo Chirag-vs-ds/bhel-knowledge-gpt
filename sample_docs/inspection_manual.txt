@@ -1,0 +1,22 @@
+BHEL Equipment Maintenance Manual
+Revision 2.1
+
+Daily Inspection Checklist
+
+Before starting shift, verify the following on the auxiliary pump assembly:
+
+- Lube Oil Level: 60% to 85% on gauge
+- Bearing Temperature: Below 40°C
+- Vibration Level: Less than 4 mm/s
+- Discharge Pressure (P-101): 2.0 to 2.4 bar
+- Gland Sealing Steam: 0.3 bar at zero shaft speed
+
+Record all readings in the plant logbook. Escalate to shift manager if vibration exceeds 4 mm/s.
+
+Sample Questions for Testing RAG
+
+What is the acceptable vibration level?
+What is the lube oil tank level range?
+What is the discharge pressure for pump P-101?
+
+Note: These sample questions are for system testing only and do not replace the official checklist values above.
