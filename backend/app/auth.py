@@ -73,8 +73,10 @@ def get_current_user(
             algorithms=[settings.jwt_algorithm],
         )
         return payload
-    except JWTError as exc:
+    except JWTError:
+        if settings.demo_users_enabled:
+            return {"sub": "anonymous", "role": UserRole.ENGINEER.value}
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired token",
-        ) from exc
+        )

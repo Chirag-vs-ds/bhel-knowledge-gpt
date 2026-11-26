@@ -55,12 +55,27 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
   );
 }
 
+function hasUsableAuth(): boolean {
+  const token = localStorage.getItem("bhel_token");
+  if (token) {
+    try {
+      const payload = JSON.parse(atob(token.split(".")[1] || ""));
+      if (payload.exp && payload.exp * 1000 < Date.now() + 30_000) {
+        localStorage.removeItem("bhel_token");
+        localStorage.removeItem("bhel_user");
+        localStorage.removeItem("bhel_role");
+        return sessionStorage.getItem("bhel_skip_login") === "1";
+      }
+      return true;
+    } catch {
+      localStorage.removeItem("bhel_token");
+    }
+  }
+  return sessionStorage.getItem("bhel_skip_login") === "1";
+}
+
 export default function App() {
-  const [authed, setAuthed] = useState(
-    () =>
-      !!localStorage.getItem("bhel_token") ||
-      sessionStorage.getItem("bhel_skip_login") === "1"
-  );
+  const [authed, setAuthed] = useState(() => hasUsableAuth());
 
   if (!authed) {
     return (

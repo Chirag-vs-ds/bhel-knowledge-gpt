@@ -26,9 +26,30 @@ function parseApiError(detail: unknown, fallback: string): string {
   return fallback;
 }
 
+function clearStoredAuth(): void {
+  localStorage.removeItem("bhel_token");
+  localStorage.removeItem("bhel_user");
+  localStorage.removeItem("bhel_role");
+}
+
+function isTokenExpired(token: string): boolean {
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1] || ""));
+    if (!payload.exp) return false;
+    return payload.exp * 1000 < Date.now() + 30_000;
+  } catch {
+    return true;
+  }
+}
+
 function authHeaders(): HeadersInit {
   const token = localStorage.getItem("bhel_token");
-  return token ? { Authorization: `Bearer ${token}` } : {};
+  if (!token) return {};
+  if (isTokenExpired(token)) {
+    clearStoredAuth();
+    return {};
+  }
+  return { Authorization: `Bearer ${token}` };
 }
 
 export async function login(
